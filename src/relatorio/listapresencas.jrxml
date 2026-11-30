@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.6.0.final using JasperReports Library version 6.6.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="listapresencas" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fc2f046a-edc7-4cb0-b15a-c14eba371365">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.xml"/>
+	<property name="com.jaspersoft.studio.data.sql.tables">
+		<![CDATA[ZXZlbnRvLmV2ZW50b3MgQVMgLDU4LDUyLGMwZjQxNzkxLWUzNTAtNDQzOS04MzU2LTEwMzdiYjBk
+NDdjMztldmVudG8ucGFydGljaXBhbnRlcyBBUyAsMTgxLDI0Myw3NWQ5NzZlYy1kMWJiLTRjNTkt
+YjEwYi1kMzc3MzM4YzNmMmI7ZXZlbnRvLm1hdHJpY3VsYXMgQVMgLDIxMyw1Myw2OWY4YmU0Yy1j
+NDhlLTQ5OTctODUyZS04YTE2Mzg1N2Y1ZWQ7
+]]>
+	</property>
+	<queryString>
+		<![CDATA[SELECT evento.eventos.titulo,
+	evento.participantes.nome
+FROM evento.matriculas
+	INNER JOIN evento.eventos ON 
+	 evento.matriculas.ideventos = evento.eventos.ideventos 
+	INNER JOIN evento.participantes ON 
+	 evento.matriculas.prontuario = evento.participantes.prontuario]]>
+	</queryString>
+	<field name="titulo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="eventos"/>
+		<fieldDescription><![CDATA[eventos.titulo]]></fieldDescription>
+	</field>
+	<field name="nome" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nome"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="participantes"/>
+		<fieldDescription><![CDATA[participantes.nome]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="41" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="10" width="560" height="31" forecolor="#FFFFFF" backcolor="#0B995B" uuid="176ecdb3-a3c5-4633-ac75-a55394e9c78f"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial Black" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="17" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="33" splitType="Stretch">
+			<staticText>
+				<reportElement x="50" y="1" width="100" height="30" uuid="391607e9-2920-4f7a-bd5d-d34586915f7a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ebb33efc-a9f1-4ed8-9f3e-62649e0ee5a0"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="16"/>
+				</textElement>
+				<text><![CDATA[Nome]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="0" width="100" height="30" uuid="0e7cd360-0023-4700-881a-6001bb4929e0">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ebb33efc-a9f1-4ed8-9f3e-62649e0ee5a0"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="16"/>
+				</textElement>
+				<text><![CDATA[Assinatura]]></text>
+			</staticText>
+			<line>
+				<reportElement x="280" y="-10" width="1" height="41" uuid="72004ab0-6e6b-4131-9e4e-122248e268f4"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="44" splitType="Stretch">
+			<textField>
+				<reportElement x="50" y="0" width="100" height="30" uuid="1c401221-9d5a-4e8d-ac94-09db95fcac9b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ebb33efc-a9f1-4ed8-9f3e-62649e0ee5a0"/>
+				</reportElement>
+				<textElement>
+					<font size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nome}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="-2" width="561" height="1" uuid="1d5ccaf6-6f13-4af6-afe0-8db93ed4f376"/>
+			</line>
+			<line>
+				<reportElement x="280" y="-2" width="1" height="41" uuid="d13a9d58-bf4c-4024-b2f5-b47733e7b6ac"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

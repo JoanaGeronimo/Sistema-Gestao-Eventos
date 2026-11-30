@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.6.0.final using JasperReports Library version 6.6.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="certificadoministrante" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="279cb583-9f94-4da9-9f54-b8a5366087b6">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter "/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="289"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="702"/>
+	<queryString>
+		<![CDATA[SELECT evento.eventos.titulo,
+	evento.eventos.cargahoraria,
+	evento.participantes.nome AS nomeparticipante,
+	evento.semanas.nome AS nomesemana,
+	evento.semanas.local,
+	evento.participantes.cpf
+FROM evento.responsaveis
+	INNER JOIN evento.eventos ON 
+	 evento.responsaveis.ideventos = evento.eventos.ideventos 
+	INNER JOIN evento.participantes ON 
+	 evento.responsaveis.prontuario = evento.participantes.prontuario 
+	INNER JOIN evento.semanas ON 
+	 evento.eventos.idsemana = evento.semanas.idsemana]]>
+	</queryString>
+	<field name="titulo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="eventos"/>
+		<fieldDescription><![CDATA[eventos.titulo]]></fieldDescription>
+	</field>
+	<field name="cargahoraria" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="cargahoraria"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="eventos"/>
+		<fieldDescription><![CDATA[eventos.cargahoraria]]></fieldDescription>
+	</field>
+	<field name="nomeparticipante" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nomeparticipante"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="participantes"/>
+		<fieldDescription><![CDATA[participantes.nome]]></fieldDescription>
+	</field>
+	<field name="nomesemana" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nomesemana"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="semanas"/>
+		<fieldDescription><![CDATA[eventos.semanas.nome]]></fieldDescription>
+	</field>
+	<field name="local" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="local"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="semanas"/>
+		<fieldDescription><![CDATA[eventos.semanas.local]]></fieldDescription>
+	</field>
+	<field name="cpf" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="cpf"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="participantes"/>
+		<fieldDescription><![CDATA[participantes.cpf]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="555" splitType="Stretch">
+			<rectangle>
+				<reportElement positionType="Float" mode="Transparent" x="-10" y="-10" width="820" height="565" uuid="920721cd-bd8e-4e5e-86f0-86e9ca17b435"/>
+				<graphicElement>
+					<pen lineWidth="14.0" lineStyle="Solid" lineColor="#0E732F"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="-10" y="50" width="819" height="40" uuid="72c9839e-981d-47b1-8aeb-a30e2efaace1"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CERTIFICADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-10" y="120" width="821" height="30" uuid="7edb034e-9d79-48db-8f80-6514dc736955"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="22"/>
+				</textElement>
+				<text><![CDATA[Certificamos que]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="-11" y="160" width="820" height="30" uuid="1e2d9e98-26e6-4671-899b-30468a3c55f1"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="22" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomeparticipante}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="240" y="90" width="311" height="1" uuid="dd2448ed-a023-488f-b514-2cc3657ada17"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Solid" lineColor="#0E732F"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="2" y="240" width="820" height="30" uuid="b08cb462-6779-4ab0-a634-5f9b347a268b"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="18"/>
+				</textElement>
+				<textFieldExpression><![CDATA["inscrito(a) sob o CPF nº " + $F{cpf} + " participou do(a) " + $F{titulo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="2" y="270" width="820" height="30" uuid="8300bd92-8220-4b95-97e4-8e5d57a7e81e"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="18"/>
+				</textElement>
+				<textFieldExpression><![CDATA["como ministrante, durante a " + $F{nomesemana} + ", realizado(a) "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="300" width="809" height="30" uuid="ee72e605-f453-4f4b-96b5-5f74ff177bca"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="18"/>
+				</textElement>
+				<textFieldExpression><![CDATA["no município de "+$F{local}+" com duração de " + $F{cargahoraria} + " horas." 
+
+
+
+
+]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="195" y="431" width="401" height="30" uuid="366938b3-3fdf-41ed-be5e-1c41462b5014"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ORGANIZADOR DA SEMANA]]></text>
+			</staticText>
+			<line>
+				<reportElement x="210" y="430" width="401" height="1" uuid="f76eaff1-69b5-4372-9e46-d15f809e3b8c"/>
+			</line>
+		</band>
+	</detail>
+</jasperReport>

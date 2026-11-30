@@ -1,0 +1,14 @@
+
+# Arquivos gerados pelo NetBeans
+/build/
+/dist/
+/nbproject/private/
+
+# Arquivos compilados Java
+*.class
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
